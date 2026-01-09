@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Programas - Menú Principal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div id="particles"></div>
+
+    <div class="menu-container">
+        <div class="header-content">
+            <h1>Portal de Programas</h1>
+            <p>Accede a nuestras herramientas interactivas diseñadas para ofrecerte la mejor experiencia de usuario</p>
+            <div class="header-subtitle">
+                <i class="fas fa-rocket"></i>
+                <span>Selecciona un programa para comenzar</span>
+            </div>
+        </div>
+
+        <div class="opciones">
+            <a href="http://localhost:5000" class="card">
+
+
+                <h2>Chat Asíncrono</h2>
+                <span>Interactúa con nuestro asistente inteligente en tiempo real. Envía mensajes y recibe respuestas inmediatas con tecnología avanzada de procesamiento de lenguaje.</span>
+                <div class="card-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+            </a>
+
+            <a href="http://localhost:3000" class="card">
+                <h2>Clima Express</h2>
+                <span>Consulta las condiciones climáticas actuales y pronósticos precisos para cualquier ubicación. Datos en tiempo real con interfaz visual intuitiva.</span>
+                <div class="card-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+            </a>
+
+            <a href="http://localhost:4000" class="card">
+                <h2>Frases Motivacionales</h2>
+                <span>Descubre frases inspiradoras de grandes pensadores. Recarga tu energía con citas seleccionadas para motivar tu día a día.</span>
+                <div class="card-icon">
+                    <i class="fas fa-quote-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="menu-footer">
+            <p>© 2025 Programa de Jose Andres • Todos los derechos reservados</p>
+        </div>
+    </div>
+
+    <script>
+        app.listen(5000, () => {
+            console.log('Servidor activo en http://localhost:5000');
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 60 + 10;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                particle.style.opacity = Math.random() * 0.4 + 0.1;
+                
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+            
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.card-icon i');
+                    icon.style.transition = 'transform 0.3s ease, color 0.3s ease';
+                    icon.style.transform = 'translateX(8px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.card-icon i');
+                    icon.style.transform = 'translateX(0)';
+                });
+            });
+        });
+
+        app.get('/chatbot', (req, res) => {
+            res.sendFile(__dirname + '/public/index.html');
+        });
+        
+    </script>
+</body>
+</html>

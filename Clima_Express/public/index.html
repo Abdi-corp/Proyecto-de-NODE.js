@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima Express | Consulta Meteorológica</title>
+    <meta name="description" content="Consulta el clima actual y pronóstico de cualquier ciudad del mundo">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="title-icon">🌤️</span>
+                    Clima Express
+                </h1>
+                <p class="app-subtitle">Consulta meteorológica precisa y en tiempo real</p>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-input-group">
+                        <input 
+                            type="text" 
+                            id="ciudad" 
+                            placeholder="Ingresa una ciudad (ej: Madrid, Buenos Aires, Tokio)" 
+                            class="search-input"
+                            aria-label="Ciudad para consultar el clima"
+                        >
+                        <button id="btnBuscar" class="search-button" aria-label="Buscar clima">
+                            <span class="button-text">Buscar</span>
+                            <span class="button-icon"></span>
+                        </button>
+                    </div>
+                    <p class="search-hint">Presiona Enter para buscar automáticamente</p>
+                </div>
+            </section>
+
+            <section class="weather-section">
+                <div id="loading" class="loading-state" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Consultando datos meteorológicos...</p>
+                </div>
+
+                <div id="resultado" class="weather-result">
+                    <!-- Contenido dinámico generado por JavaScript -->
+                    <div class="initial-state">
+                        <div class="initial-icon"></div>
+                        <h2>Busca una ciudad</h2>
+                        <p>Escribe el nombre de una ciudad en el campo de búsqueda para ver su clima actual</p>
+                        <div class="suggestions">
+                            <p class="suggestions-title">Ciudades populares:</p>
+                            <div class="suggestion-tags">
+                                <button class="suggestion-tag" data-city="Lima">Lima</button>
+                                <button class="suggestion-tag" data-city="Santiago">Santiago</button>
+                                <button class="suggestion-tag" data-city="Bogotá">Bogotá</button>
+                                <button class="suggestion-tag" data-city="Ciudad de México">Ciudad de México</button>
+                                <button class="suggestion-tag" data-city="Buenos Aires">Buenos Aires</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="error" class="error-state" style="display: none;">
+                    <div class="error-icon"></div>
+                    <h3>Error en la búsqueda</h3>
+                    <p id="error-message">No se pudo encontrar la ciudad especificada</p>
+                    <button id="retry-btn" class="retry-button">Intentar de nuevo</button>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="info-card">
+                    <h3>Información Global</h3>
+                    <p>Consulta el clima de cualquier ciudad del mundo con datos en tiempo real</p>
+                </div>
+                <div class="info-card">
+                    <h3> Datos Precisos</h3>
+                    <p>Temperatura, humedad, velocidad del viento y condiciones actuales</p>
+                </div>
+                <div class="info-card">
+                    <h3>Actualización Continua</h3>
+                    <p>Los datos se actualizan automáticamente para mayor precisión</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>© 2024 Clima Express | Datos meteorológicos proporcionados por <span class="api-credit">OpenWeatherMap</span></p>
+                <p class="footer-note">Esta aplicación utiliza una API externa para obtener información meteorológica</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

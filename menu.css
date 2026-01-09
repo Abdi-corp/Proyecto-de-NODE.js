@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fondo sutil con gradiente minimalista */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+    z-index: -1;
+}
+
+/* Contenedor principal minimalista */
+.menu-container {
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 48px 40px;
+    box-shadow: 
+        0 12px 32px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Línea superior sutil */
+.menu-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    z-index: 2;
+}
+
+/* Cabecera minimalista */
+.header-content {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.header-content h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 12px;
+    letter-spacing: -0.025em;
+}
+
+.header-content p {
+    font-size: 1.125rem;
+    color: #94a3b8;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Grid de opciones */
+.opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+/* Tarjetas minimalistas */
+.card {
+    background: rgba(30, 41, 59, 0.4);
+    border-radius: 20px;
+    padding: 32px;
+    text-decoration: none;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+/* Efecto hover sutil */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    background: rgba(30, 41, 59, 0.6);
+    border-color: rgba(59, 130, 246, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* Títulos de tarjetas */
+.card h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Indicador minimalista para títulos */
+.card h2::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 24px;
+    border-radius: 1.5px;
+    background: #3b82f6;
+}
+
+.card span {
+    font-size: 1rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-top: 8px;
+    flex-grow: 1;
+}
+
+/* Icono minimalista */
+.card-icon {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    font-size: 1.25rem;
+    color: #64748b;
+    transition: all 0.3s ease;
+}
+
+.card:hover .card-icon {
+    color: #3b82f6;
+    transform: translateX(4px);
+}
+
+/* Colores específicos minimalistas para cada tarjeta */
+.card:nth-child(1) h2::before { background: #3b82f6; }
+.card:nth-child(2) h2::before { background: #f59e0b; }
+.card:nth-child(3) h2::before { background: #10b981; }
+
+/* Footer minimalista */
+.menu-footer {
+    text-align: center;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #64748b;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu-container {
+        padding: 32px 24px;
+        border-radius: 20px;
+    }
+    
+    .header-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    .header-content p {
+        font-size: 1rem;
+    }
+    
+    .opciones {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .card {
+        padding: 28px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+    
+    .menu-container {
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+    
+    .header-content h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Animaciones sutiles */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.card {
+    animation: slideUp 0.6s ease-out backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.15s; }
+.card:nth-child(3) { animation-delay: 0.2s; }
